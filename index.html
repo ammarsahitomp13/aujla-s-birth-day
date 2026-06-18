@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Karan Aujla</title>
+    <!-- Google Font for a stylish look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+            padding: 1.5rem;
+        }
+
+        .card {
+            max-width: 750px;
+            width: 100%;
+            background: #0a0a0a;
+            border: 1px solid rgba(255, 215, 100, 0.15);
+            border-radius: 3rem;
+            padding: 2.8rem 2.5rem;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 215, 100, 0.05);
+            transition: transform 0.2s ease;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        .gold {
+            color: #f5c84a;
+            text-shadow: 0 0 20px rgba(245, 200, 74, 0.2);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(245, 200, 74, 0.12);
+            border: 1px solid rgba(245, 200, 74, 0.25);
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #f5c84a;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        /* --- IMAGE SECTION - IMPROVED --- */
+        .image-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.8rem;
+            position: relative;
+        }
+
+        .image-wrapper .image-container {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid #f5c84a;
+            box-shadow: 0 0 50px rgba(245, 200, 74, 0.2), inset 0 0 50px rgba(245, 200, 74, 0.05);
+            overflow: hidden;
+            background: #1a1a1a;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .image-wrapper .image-container:hover {
+            transform: scale(1.05);
+        }
+
+        .image-wrapper .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Fallback text if image fails */
+        .image-wrapper .image-container .fallback-text {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #f5c84a;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-align: center;
+            width: 100%;
+            padding: 0.5rem;
+        }
+
+        .image-wrapper .image-container img:not([src]),
+        .image-wrapper .image-container img[src=""] {
+            display: none;
+        }
+
+        .image-wrapper .image-container img:not([src]) + .fallback-text,
+        .image-wrapper .image-container img[src=""] + .fallback-text {
+            display: block;
+        }
+
+        /* Glow ring behind image */
+        .image-wrapper .glow-ring {
+            position: absolute;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            border: 1px solid rgba(245, 200, 74, 0.1);
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.08);
+                opacity: 0.8;
+            }
+        }
+
+        h1 {
+            font-size: 3.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: #ffffff;
+            margin-bottom: 0.35rem;
+        }
+
+        h1 .gold {
+            font-size: 3.8rem;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #a8b2c9;
+            margin-bottom: 2rem;
+            border-bottom: 1px dashed rgba(245, 200, 74, 0.2);
+            padding-bottom: 1.2rem;
+        }
+
+        .subhead span {
+            color: #f5c84a;
+            font-weight: 600;
+        }
+
+        .message-block {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 2rem;
+            padding: 2rem 1.8rem;
+            margin: 1.8rem 0 2.2rem 0;
+            border-left: 4px solid #f5c84a;
+            text-align: left;
+        }
+
+        .message-block p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #e4e9f2;
+            font-weight: 400;
+        }
+
+        .message-block .highlight {
+            color: #f5c84a;
+            font-weight: 700;
+        }
+
+        .message-block .big-impact {
+            font-size: 1.3rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #f5c84a, #f7d875);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .quote-icon {
+            font-size: 2.2rem;
+            color: #f5c84a;
+            opacity: 0.4;
+            line-height: 1;
+            margin-right: 6px;
+        }
+
+        .writing-praise {
+            background: rgba(245, 200, 74, 0.06);
+            border-radius: 1.6rem;
+            padding: 1.6rem 1.8rem;
+            margin: 1.8rem 0;
+            border: 1px solid rgba(245, 200, 74, 0.15);
+            text-align: left;
+        }
+
+        .writing-praise h3 {
+            color: #f5c84a;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            text-align: center;
+        }
+
+        .writing-praise .praise-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #e4e9f2;
+            line-height: 1.8;
+        }
+
+        .writing-praise .praise-text .shok {
+            color: #f5c84a;
+            font-weight: 800;
+            font-size: 1.4rem;
+        }
+
+        .writing-praise .praise-text .song-ref {
+            display: inline-block;
+            background: rgba(245, 200, 74, 0.1);
+            padding: 0.1rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid rgba(245, 200, 74, 0.1);
+            color: #f5c84a;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin: 0.2rem 0.1rem;
+        }
+
+        .song-references {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin: 1.5rem 0 0.5rem 0;
+        }
+
+        .song-item {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(245, 200, 74, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .song-item:hover {
+            border-color: rgba(245, 200, 74, 0.3);
+            background: rgba(245, 200, 74, 0.05);
+        }
+
+        .song-item .song-name {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .song-item .song-lyric {
+            color: #a8b2c9;
+            font-size: 0.85rem;
+            font-style: italic;
+            display: block;
+            margin-top: 0.2rem;
+        }
+
+        .footer-note {
+            margin-top: 2.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            color: #848da3;
+            font-size: 0.95rem;
+        }
+
+        .footer-note .date-badge {
+            background: rgba(245, 200, 74, 0.1);
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid rgba(245, 200, 74, 0.15);
+            color: #f5c84a;
+            font-weight: 600;
+        }
+
+        .heart {
+            color: #f5c84a;
+            font-size: 1.2rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 550px) {
+            .card {
+                padding: 2rem 1.2rem;
+                border-radius: 2rem;
+            }
+            h1 {
+                font-size: 2.6rem;
+            }
+            h1 .gold {
+                font-size: 2.8rem;
+            }
+            .message-block p {
+                font-size: 1rem;
+            }
+            .writing-praise .praise-text {
+                font-size: 1rem;
+            }
+            .image-wrapper .image-container {
+                width: 120px;
+                height: 120px;
+            }
+            .image-wrapper .glow-ring {
+                width: 145px;
+                height: 145px;
+            }
+            .song-references {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Small badge -->
+        <div class="badge">🎂 18 JANUARY</div>
+
+        <!-- ⭐ KARAN AUJLA IMAGE with glow effect & fallback -->
+        <div class="image-wrapper">
+            <div class="glow-ring"></div>
+            <div class="image-container">
+                <!-- Primary Image (High Quality) -->
+                <img 
+                    src="https://images.news18.com/ibnlive/uploads/2023/07/karan-aujla-2-1688727825-4x3.jpg" 
+                    alt="Karan Aujla - Punjabi Singer"
+                    onerror="this.onerror=null; this.src='https://i.scdn.co/image/ab6761610000e5eb9a6c3c6b8f7e4c5d6c0f9a1b';"
+                />
+                <!-- Fallback text (will show if both images fail) -->
+                <div class="fallback-text">KA ❤️</div>
+            </div>
+        </div>
+
+        <!-- Heading -->
+        <h1>
+            Happy Birthday<br />
+            <span class="gold">Karan Aujla</span>
+        </h1>
+        <div class="subhead">
+            <span>❤️</span> from a fan whose mind was blown <span>❤️</span>
+        </div>
+
+        <!-- Main message : first listen + mind blow -->
+        <div class="message-block">
+            <p>
+                <span class="quote-icon">“</span>
+                The very first time I listened to you,
+                <span class="highlight">my mind was blown</span>.
+                It wasn't just a song — it was an <span class="big-impact">experience</span>.
+                Your words hit differently, and I knew I was listening to something legendary.
+            </p>
+        </div>
+
+        <!-- ✨ WRITING SKILLS PRAISE with Song References -->
+        <div class="writing-praise">
+            <h3>✍🏽 the writer &bull; the poet &bull; the legend</h3>
+            <div class="praise-text">
+                <p>
+                    Your <strong>writing skills</strong> are absolutely unmatched. Every bar you write is a 
+                    <strong>masterpiece</strong> — whether it's the raw aggression of 
+                    <span class="song-ref">"52 Gaj Ka Daman"</span>, the emotional depth of 
+                    <span class="song-ref">"Chorni"</span>, or the storytelling in 
+                    <span class="song-ref">"G.O.A.T."</span>.
+                </p>
+                <p style="margin-top: 0.8rem;">
+                    The <span class="shok">SHOK</span> I felt — and still feel — comes from your 
+                    <strong>unbelievable versatility</strong>. You can make us vibe with 
+                    <span class="song-ref">"With You"</span>, feel pain with 
+                    <span class="song-ref">"Don't Look"</span>, and celebrate with 
+                    <span class="song-ref">"Jatt Di Akh"</span> — all in one playlist!
+                </p>
+                <p style="margin-top: 0.8rem;">
+                    From hard-hitting bars to soulful poetry, you switch flows like a <strong>true master</strong>.
+                    Your pen doesn't just write — it <strong>paints emotions</strong>.
+                </p>
+            </div>
+
+            <!-- Song Reference Cards -->
+            <div class="song-references">
+                <div class="song-item">
+                    <span class="song-name">🎵 52 Gaj Ka Daman</span>
+                    <span class="song-lyric">"<em>Saari duniya vich mera charcha...</em>"</span>
+                </div>
+                <div class="song-item">
+                    <span class="song-name">🎵 Chorni</span>
+                    <span class="song-lyric">"<em>Main taan teri chorni ban ke rehna...</em>"</span>
+                </div>
+                <div class="song-item">
+                    <span class="song-name">🎵 G.O.A.T.</span>
+                    <span class="song-lyric">"<em>Kalam di takat, sab ton wakhri...</em>"</span>
+                </div>
+                <div class="song-item">
+                    <span class="song-name">🎵 With You</span>
+                    <span class="song-lyric">"<em>Vekh ke tainu dil mera karda...</em>"</span>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 1.2rem;">
+                <span style="color: #f5c84a; font-weight: 700; font-size: 1.1rem;">
+                    ⚡ pure genius &bull; punjab's pride ⚡
+                </span>
+            </div>
+        </div>
+
+        <!-- Closing note -->
+        <div class="footer-note">
+            <span class="date-badge">18 Jan</span>
+            <span>Wishing you the best, legend. Keep ruling hearts!</span>
+            <span class="heart">❤️</span>
+        </div>
+    </div>
+</body>
+</html>
